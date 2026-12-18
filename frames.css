@@ -1,0 +1,54 @@
+/* motion frames */
+.app.motionMode main{grid-column:2/-1}
+@media(max-width:1120px){.app.motionMode main{grid-column:1/-1}}
+.app.standalone{display:block;overflow:auto}
+.standalone>header{display:flex;justify-content:space-between;gap:12px;height:70px}
+.standalone>header h2{font-size:19px;letter-spacing:-.8px}
+.standalone .search{margin:auto;flex:1}
+.standalone .search input{width:100%;height:100%}
+.motionView{max-width:1140px;margin:0 auto}
+.motionView .heading{gap:10px;flex-wrap:wrap}
+.motionView .heading .btn{font-size:13px}
+.motionFilter,.downloads{display:flex;gap:6px;flex-wrap:wrap}
+.motionFilter{margin:18px 0 22px}
+.motionFilter button,.downloads button{padding:8px 12px;border:1px solid var(--line);border-radius:9px;font-size:12px;font-weight:550;background:var(--bg);box-shadow:var(--shadow)}
+.motionFilter button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.motionFilter button:hover,.downloads button:hover{border-color:var(--ring)}
+.motionGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.motionGrid [data-slot=frame]{display:flex;flex-direction:column;padding:4px;background:color-mix(in srgb,var(--text) 5%,var(--bg));border-radius:16px;border:1px solid var(--line);min-width:0}
+.motionGrid [data-slot=frame-panel]{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--bg);box-shadow:var(--shadow)}
+.zoomArt{width:100%;cursor:zoom-in;padding:6px 10px}
+.inkArt{width:100%}
+.inkArt svg{display:block;width:100%;height:auto;max-height:260px;margin:auto}
+.dark .inkArt svg{filter:invert(1)}
+.motionGrid [data-slot=frame-panel-footer]{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:13px 12px 10px;flex-wrap:wrap}
+.motionGrid [data-slot=frame-panel-title]{font-size:14px;font-weight:600;letter-spacing:-.3px;overflow-wrap:anywhere}
+.motionGrid [data-slot=frame-panel-description]{color:var(--muted);font-size:11.5px;margin-top:4px}
+.downloads button{font-size:11px;padding:7px 9px;gap:4px}
+.motionView dialog{width:min(94vw,620px);padding:24px;border:1px solid var(--line);border-radius:19px;background:var(--bg);color:var(--text)}
+.motionView dialog::backdrop{background:#1119;backdrop-filter:blur(4px)}
+.motionView dialog .inkArt svg{max-height:52vh}
+.motionView dialog p{color:var(--muted);margin:6px 0 22px;text-align:center;line-height:1.5}
+.app.dark .grid .tile{background:#1d1d1d;border-color:#343434}
+.app.dark .grid .tile:hover{background:#282828;border-color:#666}
+.app.dark .grid .tile.selected{background:#29292c;border-color:var(--ring);box-shadow:inset 0 0 0 1px var(--ring)}
+.app.dark.studio .grid .tile.selected{background:#2b223c;border-color:#ac8cf7;box-shadow:inset 0 0 0 1px #ac8cf7}
+.app.dark .grid .tile small{color:#ccc}
+.app.dark .grid.lowContrast .tile i{filter:brightness(0) invert(.93)}
+@media(max-width:790px){
+.standalone>header{height:auto;padding:14px;flex-wrap:wrap}
+.standalone .search{order:4;flex-basis:100%;position:static}
+.motionGrid{gap:9px}.motionFilter{gap:5px;margin:12px 0}.motionFilter button{padding:6px 9px}
+.motionView .heading h1{font-size:20px}.motionView .heading .btn{padding:6px 9px;font-size:11px}
+.motionGrid [data-slot=frame-panel-footer]{flex-direction:column;align-items:flex-start;flex:1;padding:9px 5px 5px}
+.motionGrid [data-slot=frame-panel-title]{font-size:12px}
+.motionGrid .downloads{width:100%;gap:4px}.motionGrid .downloads button{flex:1;padding:7px 3px;font-size:10px}
+.zoomArt{padding:5px 0}
+}
+
+
+.app.dark .grid.boost .tile i{filter:brightness(1.6)}
+.app.dark .preview:not(.ink){background-color:#888;background-image:radial-gradient(#777 .85px,transparent .95px);color:#121212}
+.standalone>header .btn{flex-shrink:0}
+.motionGrid [data-slot=frame-panel] .zoomArt:focus-visible{outline-offset:-3px}
+.app.dark .inkArt svg{filter:invert(1) contrast(.86)}
